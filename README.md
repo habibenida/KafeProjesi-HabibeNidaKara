@@ -1,7 +1,10 @@
-Projenin amacı ve akışı: Kafe masalarının açılıp kapanmasını, içecek ve tatlı siparişlerinin eklenmesini, toplam hesabın çıkarılmasını ve ödeme alınıp masanın kapatılmasını yöneten bir sistem. Açık olmayan masaya sipariş girmeyi veya hatalı akışları engelliyor.
+Kafe Yönetim Sistemi
+Masaların açılıp kapanması, sipariş eklenmesi, hesap alma ve bildirim akışını kapsıyor.
+Dosyalar
+Kodlar Main.java üzerinden çalıştırılıyor; Urun, Icecek, Tatli, Fiyatlanabilir, Masa, MasaDurumu, OdemeYontemi, NakitOdeme, OgrenciKartOdeme, BildirimGonderici, SmsAdaptoru, KafeAyarlari, KafeYonetimi ve KafeHatasi sınıflarından oluşuyor. Gereksinim dokümanı SRS.md ve sınıf diyagramı görseli de repoda bulunuyor.
+Örnek çalıştırma senaryosu
+Main çalıştırılınca KafeAyarlari üzerinden kafe adı alınıyor, KafeYonetimi açılıyor ve masalarla SmsAdaptoru sisteme ekleniyor. Masa 1 açılınca durumu BOS yerine DOLU oluyor ve bildirim gidiyor. Bu masaya Icecek ve Tatli siparişleri eklenip fiyatları hesaplanıyor. Ardından hesap kapatılırken OgrenciKartOdeme veya NakitOdeme ile ödeme alınıyor ve Masa 1 tekrar BOS duruma dönüyor. Kapalı bir masaya sipariş girilmeye çalışıldığında ise KafeHatasi çalışıyor.
 
-Kalıtım ve arayüzler: Urun soyut sınıfı (abstract) ortak alanları ve hazırlama/fiyat mantığını topluyor; Icecek ve Tatli buradan türeyip kendi kurallarına göre çalışıyor. Ödeme (OdemeYontemi), fiyatlama (Fiyatlanabilir) ve bildirim (BildirimGonderici) tarafında arayüzler kullanarak farklı seçenekleri birbirine bağladım.
-
-Tasarım ve hata yönetimi: Ayarları tek merkezden tutmak için KafeAyarlari, bildirimleri sadeleştirmek için SmsAdaptoru ve hatalı durumları kontrollü yakalamak için KafeHatasi / istisna kontrolleri yer alıyor.
-
-Dokümantasyon ve teslim: SRS.md ile sistemin amacını ve gereksinimlerini özetledim, UML diyagramıyla sınıf ilişkilerini ve çoklukları (1, *) görselleştirdim, tüm kodları da derleyip test ederek GitHub'a yükledim.
+Çalıştırma:
+javac *.java
+java Main
