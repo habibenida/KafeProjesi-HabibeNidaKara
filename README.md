@@ -1,10 +1,23 @@
 Kafe Yönetim Sistemi
-Masaların açılıp kapanması, sipariş eklenmesi, hesap alma ve bildirim akışını kapsıyor.
-Dosyalar
-Kodlar Main.java üzerinden çalıştırılıyor; Urun, Icecek, Tatli, Fiyatlanabilir, Masa, MasaDurumu, OdemeYontemi, NakitOdeme, OgrenciKartOdeme, BildirimGonderici, SmsAdaptoru, KafeAyarlari, KafeYonetimi ve KafeHatasi sınıflarından oluşuyor. Gereksinim dokümanı SRS.md ve sınıf diyagramı görseli de repoda bulunuyor.
-Örnek çalıştırma senaryosu
-Main çalıştırılınca KafeAyarlari üzerinden kafe adı alınıyor, KafeYonetimi açılıyor ve masalarla SmsAdaptoru sisteme ekleniyor. Masa 1 açılınca durumu BOS yerine DOLU oluyor ve bildirim gidiyor. Bu masaya Icecek ve Tatli siparişleri eklenip fiyatları hesaplanıyor. Ardından hesap kapatılırken OgrenciKartOdeme veya NakitOdeme ile ödeme alınıyor ve Masa 1 tekrar BOS duruma dönüyor. Kapalı bir masaya sipariş girilmeye çalışıldığında ise KafeHatasi çalışıyor.
 
-Çalıştırma:
+Nesne yönelimli programlama prensipleriyle geliştirilmiş Java kafe otomasyon uygulamasıdır. Masa durumlarının takibi, sipariş ekleme, hesap kapatma, ödeme alma ve bildirim gönderme süreçlerini kapsar.
+
+Sınıf ve Bileşen Yapısı
+- Ürün ve Fiyatlandırma: Urun (soyut sınıf), Icecek, Tatli, Fiyatlanabilir
+- Masa ve Yönetim: Masa, MasaDurumu, KafeYonetimi, KafeAyarlari, Main
+- Ödeme ve Bildirim: OdemeYontemi, NakitOdeme, OgrenciKartOdeme, BildirimGonderici, SmsAdaptoru
+- Hata Yönetimi: KafeHatasi
+- Dokümantasyon: SRS.md ve sınıf diyagramı görseli
+
+Örnek Çalıştırma Senaryosu
+1. Main üzerinden KafeAyarlari ile kafe bilgileri alınır, KafeYonetimi başlatılır ve sisteme masalar ile SmsAdaptoru eklenir.
+2. İlgili masa açılır (BOS durumundan DOLU duruma geçer) ve bildirim gönderilir.
+3. Masaya Icecek ve Tatli siparişleri eklenir; her ürün kendi fiyatlandırma ve hazırlama kurallarına göre işlenir.
+4. Hesap kapatılırken seçilen ödeme yöntemi (OgrenciKartOdeme veya NakitOdeme) ile ödeme alınır ve masa tekrar BOS duruma getirilir.
+5. Kapalı masaya sipariş ekleme gibi geçersiz işlemlerde KafeHatasi ile istisna üretilir.
+
+Derleme ve Çalıştırma
 javac *.java
 java Main
+
+-Habibe Nida Kara - 030425020 - 
